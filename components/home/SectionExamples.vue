@@ -148,6 +148,58 @@
             </div>
           </div>
         </div>
+        <div class="example-row-msdf">
+          <h3 class="body-l heading-example">MSDF text with v-canvas3-text</h3>
+          <p class="example-txt example-description">
+            Text is drawn in WebGL from a multi-channel signed distance field
+            (MSDF) font atlas. Each glyph stores its distance to the outline in
+            the red, green and blue channels, so edges and sharp corners stay
+            crisp at any size, and the shader can reshape every letter. The
+            directive reads the element's font, size and layout from CSS.
+          </p>
+          <div class="example-side-row">
+            <div
+              v-canvas3-scroll-action="exampleMsdfScrollOptions"
+              class="msdf-example"
+            >
+              <div
+                v-canvas3-text="{
+                  shaderName: 'textCRTG',
+                  uniforms: {
+                    uTextAniIn: {
+                      value: exampleMsdfActive ? 1 : 0,
+                      duration: 1.35,
+                      ease: 'linear',
+                    },
+                    uSweepAngle: { value: 270 },
+                  },
+                }"
+                style="color: transparent"
+                class="msdf-example-text"
+              >
+                MSDF
+              </div>
+            </div>
+            <CodeSnippet :code="codeExampleMsdf" class="example-side-code" />
+          </div>
+        </div>
+        <div class="example-row-gltf">
+          <h3 class="body-l heading-example">
+            3D models with v-canvas3-gltf-model
+          </h3>
+          <p class="example-txt example-description">
+            Load a GLTF model into the same WebGL scene as the images and text.
+            With followElement the model sits on its element and scrolls with
+            it, and its keyframes play while the element crosses the screen -
+            here the light turns from red to blue.
+          </p>
+          <div class="example-side-row">
+            <div class="gltf-example">
+              <div v-canvas3-gltf-model="davidBinding" class="model-box" />
+            </div>
+            <CodeSnippet :code="codeExampleGltf" class="example-side-code" />
+          </div>
+        </div>
       </div>
     </Container>
   </div>
@@ -227,6 +279,119 @@ const codeExample5 = `
     },
   }"
 `;
+
+const codeExampleMsdf = `
+  <div
+    v-canvas3-text="{
+      shaderName: 'textCRTG',
+      uniforms: {
+        uTextAniIn: {
+          value: textActive ? 1 : 0,
+          duration: 1.35,
+          ease: 'linear',
+        },
+        uSweepAngle: { value: 270 },
+      },
+    }"
+  >
+    MSDF
+  </div>
+`;
+
+const exampleMsdfActive = ref(false);
+
+const exampleMsdfScrollOptions = {
+  activeRange: 0.8,
+  activateOnce: true,
+  activateCallback: () => {
+    exampleMsdfActive.value = true;
+  },
+};
+
+const codeExampleGltf = `
+  <div v-canvas3-gltf-model="davidBinding" class="model-box" />
+
+  const davidBinding = ref({
+    url: '/gltf/david_head/scene.gltf',
+    name: 'follow-david',
+    followElement: true,
+    lighting: {...},
+    positioning: {...},
+    appearAnimation: {...},
+  })
+`;
+
+const davidBinding = ref({
+  url: "/gltf/david_head/scene.gltf",
+  name: "follow-david",
+  followElement: true,
+  lighting: {
+    environment: "room",
+    environmentIntensity: 0.05,
+    defaultLights: false,
+    lights: [
+      {
+        id: "davidKey",
+        type: "directional" as const,
+        color: 0xff0000,
+        intensity: 1.5,
+        position: { x: -1, y: 0, z: 0.5 },
+      },
+    ],
+  },
+  positioning: {
+    // only the light is animated - the appear animation keeps the position, rotation and scale
+    keyframes: [
+      {
+        id: "light-red-to-blue",
+        start: 0,
+        end: 0.5,
+        from: {
+          lights: {
+            davidKey: { color: 0xff0000, position: { x: -1, y: 0, z: 0.5 } },
+          },
+          rotation: { x: 0, y: -Math.PI / 2, z: 0 },
+        },
+        to: {
+          lights: {
+            davidKey: { color: 0xff00ef, position: { x: 0, y: 1, z: 0.5 } },
+          },
+          rotation: { x: 0, y: 0, z: 0 },
+        },
+      },
+      {
+        id: "light-red-to-blue",
+        start: 0.5,
+        end: 1,
+        from: {
+          lights: {
+            davidKey: { color: 0xff00ef, position: { x: 0, y: 1, z: 0.5 } },
+          },
+          rotation: { x: 0, y: 0, z: 0 },
+        },
+        to: {
+          lights: {
+            davidKey: { color: 0x0000ff, position: { x: 1, y: 0, z: 0.5 } },
+          },
+          rotation: { x: 0, y: Math.PI / 2, z: 0 },
+        },
+      },
+    ],
+  },
+  appearAnimation: {
+    from: {
+      scale: { x: 0.5, y: 0.5, z: 0.5 },
+      rotation: { x: 0, y: -1, z: 0 },
+      position: { x: 0, y: -0.1, z: 0 },
+    },
+    to: {
+      scale: { x: 1, y: 1, z: 1 },
+      rotation: { x: 0, y: -Math.PI / 2, z: 0 },
+      position: { x: 0, y: 0, z: 0 },
+    },
+    duration: 1200,
+  },
+});
 
 const ex2ImageUniforms = computed(() => {
   return {
@@ -314,6 +479,90 @@ const example4InnerOptions = {
   bottom: 2px;
   left: 0;
   border-bottom: 5px solid var(--light-color);
+}
+
+.example-row-msdf,
+.example-row-gltf {
+  padding: 50px 15px 0;
+  @include respond-width($w-m-s) {
+    padding: 50px 5px 0;
+  }
+}
+
+.example-description {
+  max-width: 720px;
+}
+
+// example and its code snippet side by side, stacked on mobile
+.example-side-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 20px 0 40px;
+  @include respond-width($w-s) {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.msdf-example {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  @include respond-width($w-s) {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.example-side-code {
+  flex: 0 0 375px;
+  @include respond-width($w-s) {
+    flex: 0 0 auto;
+  }
+}
+
+.gltf-example {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  @include respond-width($w-s) {
+    width: 100%;
+  }
+}
+
+// the model is scaled to fit this box's width
+.model-box {
+  width: 520px;
+  height: 520px;
+  @include respond-width($w-m-s) {
+    width: 340px;
+    height: 340px;
+  }
+  @include respond-width($w-xs) {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+.msdf-example-text {
+  @include header-font;
+  display: inline-block;
+  font-size: 420px;
+  line-height: 95%;
+  @include respond-width($w-m) {
+    font-size: 340px;
+  }
+  @include respond-width($w-m-s) {
+    font-size: 280px;
+  }
+  @include respond-width($w-s) {
+    font-size: 300px;
+  }
+  @include respond-width($w-xs) {
+    font-size: 145px;
+  }
 }
 
 .example-activate-txt {
