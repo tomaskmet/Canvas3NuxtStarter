@@ -328,9 +328,7 @@ const davidBinding = ref({
   lighting: {
     environment: "room",
     environmentIntensity: 0.05,
-    // the white scene default lights wash the red / blue out - renderer-wide, the other models keep their environment and own lights
     defaultLights: false,
-    // directional - only its direction matters, so it lights the model wherever the followed box is on screen
     lights: [
       {
         id: "davidKey",
@@ -347,16 +345,35 @@ const davidBinding = ref({
       {
         id: "light-red-to-blue",
         start: 0,
-        end: 1,
+        end: 0.5,
         from: {
           lights: {
             davidKey: { color: 0xff0000, position: { x: -1, y: 0, z: 0.5 } },
           },
+          rotation: { x: 0, y: -Math.PI / 2, z: 0 },
+        },
+        to: {
+          lights: {
+            davidKey: { color: 0xff00ef, position: { x: 0, y: 1, z: 0.5 } },
+          },
+          rotation: { x: 0, y: 0, z: 0 },
+        },
+      },
+      {
+        id: "light-red-to-blue",
+        start: 0.5,
+        end: 1,
+        from: {
+          lights: {
+            davidKey: { color: 0xff00ef, position: { x: 0, y: 1, z: 0.5 } },
+          },
+          rotation: { x: 0, y: 0, z: 0 },
         },
         to: {
           lights: {
             davidKey: { color: 0x0000ff, position: { x: 1, y: 0, z: 0.5 } },
           },
+          rotation: { x: 0, y: Math.PI / 2, z: 0 },
         },
       },
     ],
@@ -369,7 +386,7 @@ const davidBinding = ref({
     },
     to: {
       scale: { x: 1, y: 1, z: 1 },
-      rotation: { x: 0, y: 0, z: 0 },
+      rotation: { x: 0, y: -Math.PI / 2, z: 0 },
       position: { x: 0, y: 0, z: 0 },
     },
     duration: 1200,
