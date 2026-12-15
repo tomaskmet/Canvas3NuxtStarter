@@ -1,59 +1,68 @@
 <template>
-  <div ref="gameContainer" class="contact-section">
-    <Container>
-      <div class="">
-        <div class="contact-line">
-          <div class="heading-1">
-            <CanvasHeadline text="GET" :active-range="0.99" />
-            <CanvasHeadline
-              text="IN"
-              :active-range="0.99"
-              :delay="0.15"
-              class="canvas-text-spacing"
-            />
-            <br />
-            <CanvasHeadline
-              text="TOUCH"
-              :active-range="0.99"
-              :delay="0.3"
-              class="canvas-text-spacing"
-            />
-          </div>
-          <div
-            v-canvas3-scroll-action="{
-              activeRange: 0.85,
-              activateOnce: true,
-              activateCallback: (item: ScrollActionBinding) => {
-                splitLineAnimation(item.elNode);
-              },
-            }"
-            class="side-list action-list body-m"
+  <div ref="contactRef" class="contact-section">
+    <Container additional-class="contact-inner">
+      <h2 class="heading-1 contact-title" aria-label="Get in touch">
+        <CanvasHeadline text="GET" :active-range="0.99" />
+        <CanvasHeadline
+          text="IN"
+          :active-range="0.99"
+          :delay="0.15"
+          class="contact-title-word"
+        />
+        <CanvasHeadline
+          text="TOUCH"
+          :active-range="0.99"
+          :delay="0.3"
+          class="contact-title-word"
+        />
+      </h2>
+
+      <div
+        v-canvas3-scroll-action="{
+          activeRange: 0.85,
+          activateOnce: true,
+          activateCallback: contentAnimation,
+        }"
+        class="contact-content"
+      >
+        <p class="contact-summary contact-animate">
+          Need a website that moves? Book a call or send a request.
+        </p>
+
+        <div class="contact-actions contact-animate">
+          <a
+            href="https://calendly.com/tomaskmet/meeting"
+            target="_blank"
+            rel="noopener"
+            class="contact-btn contact-btn-primary"
           >
-            <div class="social-link">
-              <a href="https://calendly.com/tomaskmet/meeting" target="_blank">
-                <span>Book a call</span>
-              </a>
-            </div>
-            <div class="social-link">
-              <a
-                href="mailto:hello@tomaskmet.com"
-                data-email="hello@tomaskmet.com"
-              >
-                <span>Send a request</span>
-              </a>
-            </div>
-            <hr />
-            <div class="social-link">
-              <a href="https://www.instagram.com/kmettom" target="_blank"
-                >Instagram</a
-              >
-            </div>
-            <div class="social-link">
-              <a href="https://www.linkedin.com/in/tomas-kmet/" target="_blank"
-                >LinkedIn</a
-              >
-            </div>
-          </div>
+            Book a call
+          </a>
+          <a
+            href="mailto:hello@tomaskmet.com"
+            class="contact-btn contact-btn-secondary"
+          >
+            Send a request
+          </a>
+        </div>
+
+        <div class="contact-socials contact-animate">
+          <a
+            href="https://www.instagram.com/kmettom"
+            target="_blank"
+            rel="noopener"
+            class="contact-social-link"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://www.linkedin.com/in/tomas-kmet/"
+            target="_blank"
+            rel="noopener"
+            class="contact-social-link"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
     </Container>
@@ -63,27 +72,24 @@
 <script setup lang="ts">
 import Container from "~/components/common/Container.vue";
 import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
 import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
 
-import type { ScrollActionBinding } from "@canvas3/nuxt";
+const contactRef = ref<HTMLElement | null>(null);
 
-gsap.registerPlugin(SplitText);
+const contentAnimation = () => {
+  const els = contactRef.value?.querySelectorAll(".contact-animate");
+  if (!els?.length) return;
 
-const splitLineAnimation = (item: HTMLElement) => {
-  const tl = gsap.timeline({ delay: 0.5 });
-  const lines = new SplitText(item, {
-    type: "lines",
-  }).lines;
-  tl.set(item, { opacity: 1 });
-  tl.fromTo(
-    lines,
-    { y: "10px", opacity: 0 },
+  gsap.fromTo(
+    els,
+    { opacity: 0, y: 24 },
     {
-      duration: 0.3,
       opacity: 1,
-      y: "0px",
-      stagger: 0.1,
+      y: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      stagger: 0.08,
+      delay: 0.5,
     },
   );
 };
@@ -94,44 +100,120 @@ const splitLineAnimation = (item: HTMLElement) => {
   position: relative;
   color: var(--light-color);
 }
-.canvas-text-spacing {
-  padding-left: 20px;
-  position: relative;
-  display: inline-block;
-}
 
-.heading-1 {
-  @include respond-width($w-xs) {
-    font-size: 100px;
-  }
-}
-
-.contact-line {
+.contact-inner {
   display: flex;
-  //justify-content: center;
+  flex-direction: column;
   align-items: center;
-  padding-left: 20px;
-  @include respond-width($w-xs) {
-    padding-left: 0;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  @include respond-width($w-s) {
+    padding: 100px 20px;
   }
 }
 
-.side-list {
-  padding: 10px;
+.contact-title {
+  margin: 0;
+  color: var(--light-color);
+  white-space: nowrap;
+}
+
+.contact-title-word {
+  padding-left: 0.1em;
+}
+
+.contact-animate {
+  opacity: 0;
+}
+
+.contact-content {
+  display: flex;
   flex-direction: column;
+  align-items: center;
+}
+
+.contact-summary {
+  @include body-font;
+  max-width: 540px;
+  margin-top: 48px;
+  font-size: 18px;
+  line-height: 150%;
+  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
+  @include respond-width($w-s) {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
-  @include respond-width($w-m-s) {
-    //bottom: 40px;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.contact-btn {
+  @include body-font-bold;
+  padding: 18px 32px;
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1.5px solid var(--light-color);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--light-color);
+    outline-offset: 3px;
   }
-  &.social-media-list div {
-    text-align: right;
-  }
-  a {
+}
+
+.contact-btn-primary {
+  color: var(--dark-color);
+  background-color: var(--light-color);
+
+  &:hover {
+    background-color: transparent;
     color: var(--light-color);
-    text-decoration: none;
-    font-size: 35px;
-    padding: 20px 0;
+  }
+}
+
+.contact-socials {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.contact-social-link {
+  @include body-font;
+  font-size: 15px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--light-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--light-color);
+    outline-offset: 3px;
+  }
+}
+
+.contact-btn-secondary {
+  color: var(--light-color);
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--light-color);
+    color: var(--dark-color);
   }
 }
 </style>
