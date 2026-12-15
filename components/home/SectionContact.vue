@@ -29,12 +29,12 @@
             }"
             class="side-list action-list body-m"
           >
-            <div>
+            <div class="social-link">
               <a href="https://calendly.com/tomaskmet/meeting" target="_blank">
                 <span>Book a call</span>
               </a>
             </div>
-            <div>
+            <div class="social-link">
               <a
                 href="mailto:hello@tomaskmet.com"
                 data-email="hello@tomaskmet.com"
@@ -42,12 +42,13 @@
                 <span>Send a request</span>
               </a>
             </div>
-            <div>
+            <hr />
+            <div class="social-link">
               <a href="https://www.instagram.com/kmettom" target="_blank"
                 >Instagram</a
               >
             </div>
-            <div>
+            <div class="social-link">
               <a href="https://www.linkedin.com/in/tomas-kmet/" target="_blank"
                 >LinkedIn</a
               >
@@ -108,6 +109,7 @@ const splitLineAnimation = (item: HTMLElement) => {
 .contact-line {
   display: flex;
   //justify-content: center;
+  align-items: center;
   padding-left: 20px;
   @include respond-width($w-xs) {
     padding-left: 0;
@@ -116,19 +118,11 @@ const splitLineAnimation = (item: HTMLElement) => {
 
 .side-list {
   padding: 10px;
-  display: flex;
   flex-direction: column;
-  justify-content: end;
-  position: relative;
-  bottom: 45px;
+  justify-content: center;
   gap: 5px;
   @include respond-width($w-m-s) {
-    bottom: 40px;
-  }
-  @include respond-width($w-xs) {
-    bottom: 0;
-    display: block;
-    padding: 0;
+    //bottom: 40px;
   }
   &.social-media-list div {
     text-align: right;
@@ -136,6 +130,8 @@ const splitLineAnimation = (item: HTMLElement) => {
   a {
     color: var(--light-color);
     text-decoration: none;
+    font-size: 35px;
+    padding: 20px 0;
   }
 }
 </style>
