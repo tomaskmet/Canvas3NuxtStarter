@@ -75,6 +75,24 @@ $w-xxs: 450px; // mobile resolution
   src: url("../../public/fonts/PPFormula-CondensedBlack.ttf") format("truetype");
 }
 
+// SIGNA - 1001Fonts Free For Personal Use license (public/fonts/1001fonts-signa-eula.txt)
+@font-face {
+  font-family: "SIGNA Bold";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../public/fonts/SIGNA-Bold.ttf") format("truetype");
+}
+
+// Squada One - SIL Open Font License (public/fonts/OFL.txt)
+@font-face {
+  font-family: "Squada One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/SquadaOne-Regular.ttf") format("truetype");
+}
+
 @font-face {
   font-family: "PP Neue Montreal Book";
   font-style: normal;
@@ -92,6 +110,19 @@ $w-xxs: 450px; // mobile resolution
 }
 
 // ================================
+// MSDF / header font switch - keep in sync with `font` in constants/canvas3-options.ts
+// (weight matches the single weight each font ships with, so the browser never fakes bold)
+
+$msdf-font-family: "PP Formula Black";
+$msdf-font-weight: 900;
+
+// $msdf-font-family: "SIGNA Bold";
+// $msdf-font-weight: 700;
+
+// $msdf-font-family: "Squada One";
+// $msdf-font-weight: 400;
+
+// ================================
 
 @mixin body-font {
   font-family: "PP Neue Montreal Book", serif;
@@ -104,8 +135,8 @@ $w-xxs: 450px; // mobile resolution
 }
 
 @mixin header-font {
-  font-family: "PP Formula Black", serif;
-  font-weight: 900;
+  font-family: $msdf-font-family, serif;
+  font-weight: $msdf-font-weight;
 }
 
 // Monospace, for install commands and code

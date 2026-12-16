@@ -217,7 +217,7 @@ const gltfBindingGeo = ref({
 
 <style lang="scss" scoped>
 .page-container {
-  font-family: "PP Formula Black", serif;
+  font-family: $msdf-font-family, serif;
 }
 .gltf-david-el {
   height: 750px;

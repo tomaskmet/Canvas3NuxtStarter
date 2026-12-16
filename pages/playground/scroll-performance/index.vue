@@ -530,7 +530,7 @@ const slides = ref<
   .slide-text {
     text-align: center;
     text-transform: uppercase;
-    font-family: "PP Formula Black", serif;
+    font-family: $msdf-font-family, serif;
     font-size: 85px;
     font-weight: 400;
     margin: 10px 0;

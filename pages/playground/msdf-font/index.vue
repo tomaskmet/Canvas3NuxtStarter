@@ -448,7 +448,7 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .page-container {
-  font-family: "PP Formula Black", serif;
+  font-family: $msdf-font-family, serif;
   padding-top: 100px;
 }
 .frame-section {

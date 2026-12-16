@@ -38,6 +38,18 @@
   <!--    src="/fonts/PPFormula-CondensedBlack.png"-->
   <!--    style="display: none"-->
   <!--  />-->
+  <!--  <img-->
+  <!--    alt="hidden image for font"-->
+  <!--    loading="eager"-->
+  <!--    src="/fonts/SIGNA-Bold.png"-->
+  <!--    style="display: none"-->
+  <!--  />-->
+  <!--  <img-->
+  <!--    alt="hidden image for font"-->
+  <!--    loading="eager"-->
+  <!--    src="/fonts/SquadaOne-Regular.png"-->
+  <!--    style="display: none"-->
+  <!--  />-->
 </template>
 <script setup lang="ts">
 import { Canvas3Options } from "~/constants/canvas3-options";
