@@ -9,7 +9,7 @@
         </span>
       </h2>
       <NuxtLink class="support-link" href="/support">
-        <div class="support-link-txt">Support Canvas3 development 👉</div>
+        <div class="support-link-txt">Support Canvas3 development &rarr;</div>
       </NuxtLink>
     </Container>
   </div>

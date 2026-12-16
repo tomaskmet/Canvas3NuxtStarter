@@ -17,7 +17,7 @@
         mode: 'out-in',
         async onLeave(_el, done) {
           try {
-            await waitOutDone(); // ⬅️ blocks until OUT finishes
+            await waitOutDone(); // blocks until OUT finishes
           } finally {
             done();
           }

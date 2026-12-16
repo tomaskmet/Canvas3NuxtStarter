@@ -1,13 +1,13 @@
 <template>
   <div class="playground-page">
-    <nuxt-link to="/" class="play-back">&larr; Back</nuxt-link>
+    <nuxt-link to="/" class="play-back body-s">&larr; Back</nuxt-link>
 
     <div class="play-container">
       <header class="play-header">
-        <h1 class="heading-2 play-headline">
+        <h1 class="heading-2 box-heading play-headline">
           <CanvasHeadline text="PLAYGROUND" />
         </h1>
-        <p class="play-intro">
+        <p class="play-intro body-m">
           Examples and experiments built with Canvas3. Each demo opens on its
           own page.
         </p>
@@ -36,8 +36,8 @@
               class="play-card-image"
             />
           </div>
-          <h2 class="play-card-title">{{ link.title }}</h2>
-          <p class="play-card-description">{{ link.description }}</p>
+          <h2 class="play-card-title body-l">{{ link.title }}</h2>
+          <p class="play-card-description body-s">{{ link.description }}</p>
         </nuxt-link>
       </div>
     </div>
@@ -163,31 +163,29 @@ onBeforeUnmount(() => {
 </script>
 <style lang="scss" scoped>
 .play-back {
-  @include body-font;
   position: fixed;
   top: 20px;
   left: 20px;
   z-index: 10;
-  font-size: 14px;
-  color: inherit;
+  color: var(--light-color);
   text-decoration: none;
 }
 
+// one outlined box: headline, intro, then the cards as cells split by lines
 .play-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 217px 40px 160px;
-  box-sizing: content-box;
-  @include respond-width($w-s) {
-    padding: 140px 20px 100px;
+  @include box;
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 1248px;
+  margin: 120px auto 100px;
+  @include respond-width($w-xs) {
+    width: calc(100% - 24px);
+    margin: 80px auto 60px;
   }
 }
 
-.play-header {
-  padding-bottom: 64px;
-  @include respond-width($w-s) {
-    padding-bottom: 48px;
-  }
+.box-heading {
+  padding: 8px var(--cell-padding) 0;
 }
 
 .play-headline {
@@ -195,36 +193,49 @@ onBeforeUnmount(() => {
 }
 
 .play-intro {
-  @include body-font;
-  max-width: 680px;
-  margin-top: 28px;
-  font-size: 18px;
-  line-height: 150%;
-  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
-  @include respond-width($w-s) {
-    font-size: 16px;
-  }
+  @include line-top;
+  padding: var(--cell-padding);
+  // keep the text narrow while the line spans the box
+  padding-right: max(var(--cell-padding), calc(100% - 680px));
+  color: var(--light-color);
 }
 
 .play-grid {
+  @include line-top;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  column-gap: 32px;
-  row-gap: 48px;
   @include respond-width($w-s) {
     grid-template-columns: 1fr;
-    row-gap: 40px;
   }
 }
 
 .play-card {
   display: block;
-  color: inherit;
+  min-width: 0;
+  padding: var(--cell-padding);
+  color: var(--light-color);
   text-decoration: none;
+
+  // second column
+  &:nth-child(2n) {
+    @include line-left;
+  }
+  // second row onwards
+  &:nth-child(n + 3) {
+    @include line-top;
+  }
+  @include respond-width($w-s) {
+    &:nth-child(2n) {
+      border-left: none;
+    }
+    & + & {
+      @include line-top;
+    }
+  }
 
   &:focus-visible {
     outline: 2px solid var(--light-color);
-    outline-offset: 6px;
+    outline-offset: -4px;
   }
 }
 
@@ -243,20 +254,10 @@ onBeforeUnmount(() => {
 }
 
 .play-card-title {
-  @include header-font;
-  font-size: 44px;
-  line-height: 100%;
-  padding-top: 20px;
-  @include respond-width($w-xs) {
-    font-size: 36px;
-  }
+  padding-top: 16px;
 }
 
 .play-card-description {
-  @include body-font;
-  font-size: 16px;
-  line-height: 24px;
-  padding-top: 12px;
-  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
+  padding-top: 6px;
 }
 </style>

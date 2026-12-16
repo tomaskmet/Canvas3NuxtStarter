@@ -7,7 +7,7 @@
       <div>
         <div class="examples-row">
           <div class="example-wrapper">
-            <h3 class="body-l heading-example">Add images to scene 😌</h3>
+            <h3 class="body-l heading-example">Add images to scene</h3>
             <img
               v-canvas3-image="{
                 shaderName: 'example1',
@@ -25,7 +25,13 @@
           >
             <h3 class="body-l heading-example">
               Add shader uniforms
-              <span class="">(hover: {{ example1Hover ? "👍" : "👎" }})</span>
+              <span class="hover-state">
+                <span
+                  class="hover-dot"
+                  :class="{ active: example1Hover }"
+                  :aria-label="example1Hover ? 'on' : 'off'"
+                />
+              </span>
             </h3>
             <img
               v-canvas3-image="{
@@ -91,7 +97,7 @@
                 <p class="example-txt body-s">
                   Set Scroll speed of elements
                   <span ref="exampleActivateTxtEl" class="example-activate-txt"
-                    >Activated 👋</span
+                    >Activated</span
                   >
                 </p>
                 <img
@@ -602,6 +608,23 @@ const example4InnerOptions = {
   }
   @include respond-width($w-xs) {
     font-size: 145px;
+  }
+}
+
+// hover state: outlined dot, filled while hovered
+.hover-dot {
+  position: relative;
+  top: 5px;
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 0.1em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: 0.1em;
+  transition: background-color 0.2s ease;
+  &.active {
+    background-color: currentColor;
   }
 }
 
