@@ -108,30 +108,41 @@ $w-xxs: 450px; // mobile resolution
   font-weight: 900;
 }
 
+// Monospace, for install commands and code
+@mixin mono-font {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+}
+
+// Card titles, prompt text
 .body-l {
   @include body-font;
-  font-size: 30px;
-  line-height: 120%;
+  font-size: 22px;
+  line-height: 130%;
   @include respond-width($w-m-s) {
-    font-size: 22px;
+    font-size: 20px;
   }
   @include respond-width($w-s) {
     font-size: 18px;
   }
-  @include respond-width($w-xs) {
-    font-size: 16px;
+}
+
+// Intro text, summaries, buttons
+.body-m {
+  @include body-font;
+  font-size: 17px;
+  line-height: 145%;
+  @include respond-width($w-s) {
+    font-size: 15px;
   }
 }
 
-.body-m {
+// Descriptions, labels, small captions
+.body-s {
   @include body-font;
-  font-size: 16px;
-  line-height: 137.5%;
-
-  @include respond-width($w-s) {
-    font-size: 14px;
-    line-height: 17px;
-  }
+  font-size: 13px;
+  line-height: 150%;
 }
 
 .body-xs {
@@ -140,40 +151,72 @@ $w-xxs: 450px; // mobile resolution
   line-height: 20px;
 }
 
+// Headlines are sized to the boxed layout: they scale with the viewport so
+// the longest one fits the box width, and stop growing at the container width.
+
+// Hero title (CANVAS3), fills the container width
+.heading-display {
+  @include header-font;
+  font-size: min(405px, 29vw);
+  line-height: 90%;
+}
+
+// GET IN TOUCH, fills the box width
 .heading-1 {
   @include header-font;
-  font-size: 220px;
+  font-size: min(265px, 18.5vw);
+  line-height: 100%;
+}
+
+// Section headlines, PERFORMANCE fills the box width
+.heading-2 {
+  @include header-font;
+  font-size: min(240px, 17.5vw);
+  line-height: 100%;
+}
+
+// Stat numbers
+.heading-3 {
+  @include header-font;
+  font-size: 150px;
   line-height: 100%;
   @include respond-width($w-m-s) {
-    font-size: 175px;
-  }
-  @include respond-width($w-s) {
-    font-size: 140px;
-  }
-  @include respond-width($w-xs) {
     font-size: 110px;
   }
-  @include respond-width($w-xxs) {
-    font-size: 90px;
+  @include respond-width($w-s) {
+    font-size: 96px;
   }
 }
 
-.heading-2 {
-  @include header-font;
-  font-size: 175px;
-  line-height: 100%;
-  @include respond-width($w-m-s) {
-    font-size: 145px;
-  }
-  @include respond-width($w-s) {
-    font-size: 120px;
-  }
+//*************************
+// boxes & lines
+//*************************
+
+:root {
+  --line-color: color-mix(in srgb, var(--light-color) 30%, var(--dark-color));
+  --box-radius: 14px;
+  --cell-padding: 20px;
   @include respond-width($w-xs) {
-    font-size: 90px;
+    --cell-padding: 14px;
   }
-  @include respond-width($w-xxs) {
-    font-size: 70px;
-  }
+}
+
+// A section box: rounded outline, children are cells split by lines.
+// Add overflow: hidden where a cell has a background (hover) that would
+// otherwise cover the rounded corner.
+@mixin box {
+  border: 1px solid var(--line-color);
+  border-radius: var(--box-radius);
+}
+
+// Line between stacked cells
+@mixin line-top {
+  border-top: 1px solid var(--line-color);
+}
+
+// Line between cells in a row
+@mixin line-left {
+  border-left: 1px solid var(--line-color);
 }
 
 //*************************

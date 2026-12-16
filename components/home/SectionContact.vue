@@ -1,7 +1,7 @@
 <template>
   <div ref="contactRef" class="contact-section">
-    <Container additional-class="contact-inner">
-      <h2 class="heading-1 contact-title" aria-label="Get in touch">
+    <Container additional-class="contact-box">
+      <h2 class="heading-1 box-heading contact-title" aria-label="Get in touch">
         <CanvasHeadline text="GET" :active-range="0.99" />
         <CanvasHeadline
           text="IN"
@@ -25,33 +25,27 @@
         }"
         class="contact-content"
       >
-        <p class="contact-summary contact-animate">
+        <p class="contact-summary body-m contact-animate">
           Need a website that moves? Book a call or send a request.
         </p>
 
-        <div class="contact-actions contact-animate">
+        <div class="contact-links contact-animate">
           <a
             href="https://calendly.com/tomaskmet/meeting"
             target="_blank"
             rel="noopener"
-            class="contact-btn contact-btn-primary"
+            class="contact-link body-m"
           >
             Book a call
           </a>
-          <a
-            href="mailto:hello@tomaskmet.com"
-            class="contact-btn contact-btn-secondary"
-          >
+          <a href="mailto:hello@tomaskmet.com" class="contact-link body-m">
             Send a request
           </a>
-        </div>
-
-        <div class="contact-socials contact-animate">
           <a
             href="https://www.instagram.com/kmettom"
             target="_blank"
             rel="noopener"
-            class="contact-social-link"
+            class="contact-link contact-link-social body-s"
           >
             Instagram
           </a>
@@ -59,7 +53,7 @@
             href="https://www.linkedin.com/in/tomas-kmet/"
             target="_blank"
             rel="noopener"
-            class="contact-social-link"
+            class="contact-link contact-link-social body-s"
           >
             LinkedIn
           </a>
@@ -101,16 +95,13 @@ const contentAnimation = () => {
   color: var(--light-color);
 }
 
-.contact-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  text-align: center;
-  box-sizing: border-box;
-  @include respond-width($w-s) {
-    padding: 100px 20px;
-  }
+.contact-box {
+  @include box;
+  overflow: hidden;
+}
+
+.box-heading {
+  padding: 8px var(--cell-padding) 0;
 }
 
 .contact-title {
@@ -127,93 +118,55 @@ const contentAnimation = () => {
   opacity: 0;
 }
 
-.contact-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .contact-summary {
-  @include body-font;
-  max-width: 540px;
-  margin-top: 48px;
-  font-size: 18px;
-  line-height: 150%;
-  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
+  @include line-top;
+  padding: var(--cell-padding);
+}
+
+// book | request | socials, split by lines
+.contact-links {
+  @include line-top;
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr;
   @include respond-width($w-s) {
-    margin-top: 32px;
-    font-size: 16px;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 36px;
-}
-
-.contact-btn {
-  @include body-font-bold;
-  padding: 18px 32px;
-  font-size: 17px;
-  line-height: 1;
-  text-decoration: none;
-  border-radius: 999px;
-  border: 1.5px solid var(--light-color);
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
-
-  &:focus-visible {
-    outline: 2px solid var(--light-color);
-    outline-offset: 3px;
-  }
-}
-
-.contact-btn-primary {
-  color: var(--dark-color);
-  background-color: var(--light-color);
-
-  &:hover {
-    background-color: transparent;
-    color: var(--light-color);
-  }
-}
-
-.contact-socials {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  margin-top: 40px;
-}
-
-.contact-social-link {
-  @include body-font;
-  font-size: 15px;
-  line-height: 1;
-  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
-  text-decoration: none;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--light-color);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--light-color);
-    outline-offset: 3px;
-  }
-}
-
-.contact-btn-secondary {
+.contact-link {
+  padding: var(--cell-padding);
   color: var(--light-color);
-  background-color: transparent;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  & + & {
+    @include line-left;
+  }
+  @include respond-width($w-s) {
+    &:nth-child(3) {
+      border-left: none;
+    }
+    &:nth-child(n + 3) {
+      @include line-top;
+    }
+  }
 
   &:hover {
-    background-color: var(--light-color);
-    color: var(--dark-color);
+    background-color: color-mix(
+      in srgb,
+      var(--light-color) 8%,
+      var(--dark-color)
+    );
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--light-color);
+    outline-offset: -4px;
+  }
+}
+
+.contact-link-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 </style>

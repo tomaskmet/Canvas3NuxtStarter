@@ -1,7 +1,7 @@
 <template>
   <div class="">
-    <Container>
-      <h2 class="heading-2">
+    <Container additional-class="examples-box">
+      <h2 class="heading-2 box-heading">
         <CanvasHeadline text="EXAMPLES" />
       </h2>
       <div>
@@ -39,21 +39,23 @@
           </div>
         </div>
         <div class="example-row-second">
-          <h3 class="body-l heading-example">
-            Directive for scroll manipulation and feedback
-          </h3>
-          <p class="example-txt">
-            Use directive for scroll manipulation and feedback. All Canvas3Image
-            or Canvas3Text get activated automatically by uAniIn uniform float
-            variable
-          </p>
+          <div class="example-head">
+            <h3 class="body-l heading-example">
+              Directive for scroll manipulation and feedback
+            </h3>
+            <p class="body-s example-description">
+              Use directive for scroll manipulation and feedback. All
+              Canvas3Image or Canvas3Text get activated automatically by uAniIn
+              uniform float variable
+            </p>
+          </div>
           <div class="examples-row">
             <div
               v-canvas3-scroll-action="example3ScrollOptions"
               class="example-wrapper sm"
             >
               <div class="code-example-wrapper">
-                <p class="example-txt">
+                <p class="example-txt body-s">
                   Scroll speed: {{ example3Speed.toFixed(2) }}
                   <span ref="scrollSpeedAniEl" class="scroll-speed-ani" />
                 </p>
@@ -86,7 +88,7 @@
             >
               <!--              xxx1-->
               <div v-canvas3-scroll-action="example4InnerOptions">
-                <p class="example-txt">
+                <p class="example-txt body-s">
                   Set Scroll speed of elements
                   <span ref="exampleActivateTxtEl" class="example-activate-txt"
                     >Activated 👋</span
@@ -128,7 +130,7 @@
               class="fixed-scroll-example example-wrapper sm"
             >
               <div>
-                <p class="example-txt">Fix element to Parent</p>
+                <p class="example-txt body-s">Fix element to Parent</p>
                 <img
                   v-canvas3-image="{
                     uniforms: {
@@ -149,14 +151,18 @@
           </div>
         </div>
         <div class="example-row-msdf">
-          <h3 class="body-l heading-example">MSDF text with v-canvas3-text</h3>
-          <p class="example-txt example-description">
-            Text is drawn in WebGL from a multi-channel signed distance field
-            (MSDF) font atlas. Each glyph stores its distance to the outline in
-            the red, green and blue channels, so edges and sharp corners stay
-            crisp at any size, and the shader can reshape every letter. The
-            directive reads the element's font, size and layout from CSS.
-          </p>
+          <div class="example-head">
+            <h3 class="body-l heading-example">
+              MSDF text with v-canvas3-text
+            </h3>
+            <p class="body-s example-description">
+              Text is drawn in WebGL from a multi-channel signed distance field
+              (MSDF) font atlas. Each glyph stores its distance to the outline
+              in the red, green and blue channels, so edges and sharp corners
+              stay crisp at any size, and the shader can reshape every letter.
+              The directive reads the element's font, size and layout from CSS.
+            </p>
+          </div>
           <div class="example-side-row">
             <div
               v-canvas3-scroll-action="exampleMsdfScrollOptions"
@@ -180,24 +186,30 @@
                 MSDF
               </div>
             </div>
-            <CodeSnippet :code="codeExampleMsdf" class="example-side-code" />
+            <div class="example-side-code">
+              <CodeSnippet :code="codeExampleMsdf" />
+            </div>
           </div>
         </div>
         <div class="example-row-gltf">
-          <h3 class="body-l heading-example">
-            3D models with v-canvas3-gltf-model
-          </h3>
-          <p class="example-txt example-description">
-            Load a GLTF model into the same WebGL scene as the images and text.
-            With followElement the model sits on its element and scrolls with
-            it, and its keyframes play while the element crosses the screen -
-            here the light turns from red to blue.
-          </p>
+          <div class="example-head">
+            <h3 class="body-l heading-example">
+              3D models with v-canvas3-gltf-model
+            </h3>
+            <p class="body-s example-description">
+              Load a GLTF model into the same WebGL scene as the images and
+              text. With followElement the model sits on its element and scrolls
+              with it, and its keyframes play while the element crosses the
+              screen - here the light turns from red to blue.
+            </p>
+          </div>
           <div class="example-side-row">
             <div class="gltf-example">
               <div v-canvas3-gltf-model="davidBinding" class="model-box" />
             </div>
-            <CodeSnippet :code="codeExampleGltf" class="example-side-code" />
+            <div class="example-side-code">
+              <CodeSnippet :code="codeExampleGltf" />
+            </div>
           </div>
         </div>
       </div>
@@ -430,48 +442,88 @@ const example4InnerOptions = {
 </script>
 
 <style lang="scss" scoped>
-.heading-2 {
-  padding-top: 50px;
-  padding-bottom: 20px;
+.examples-box {
+  @include box;
+}
+
+.box-heading {
+  padding: 8px var(--cell-padding) 0;
 }
 
 .heading-example {
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
+// a row of cells split by vertical lines
 .examples-row {
+  @include line-top;
   display: flex;
-  padding: 20px 0;
-}
-
-.example-row-second {
-  padding-top: 125px;
 }
 
 .example-wrapper {
+  box-sizing: border-box;
   width: 50%;
-  padding: 0 15px;
-  @include respond-width($w-m-s) {
-    padding: 0 5px;
+  min-width: 0;
+  padding: var(--cell-padding);
+  & + & {
+    @include line-left;
   }
   &.sm {
-    width: 32%;
+    width: calc(100% / 3);
+  }
+  // these cells move on scroll (scroll speed, fix to parent): the row draws
+  // their lines instead, so the lines stay in place
+  &.sm + &.sm {
+    border-left: none;
   }
   img {
     max-width: 100%;
   }
 }
 
+.example-row-second .examples-row {
+  background:
+    linear-gradient(var(--line-color), var(--line-color)) calc(100% / 3) 0 / 1px
+      100% no-repeat,
+    linear-gradient(var(--line-color), var(--line-color)) calc(200% / 3) 0 / 1px
+      100% no-repeat;
+}
+
+.example-row-second,
+.example-row-msdf,
+.example-row-gltf {
+  @include line-top;
+}
+
+// title | description
+.example-head {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  @include respond-width($w-s) {
+    grid-template-columns: 1fr;
+  }
+  .heading-example {
+    padding: var(--cell-padding);
+  }
+}
+
+.example-description {
+  @include line-left;
+  max-width: 720px;
+  padding: var(--cell-padding);
+  @include respond-width($w-s) {
+    @include line-top;
+    border-left: none;
+  }
+}
+
 .example-txt {
-  padding: 10px 0;
+  padding-bottom: 12px;
   position: relative;
 }
 
 .fixed-scroll-example {
-  margin-right: 10px;
-  border-right: 1px solid var(--light-color);
   height: 1000px;
-  margin-bottom: 100px;
 }
 
 .scroll-speed-ani {
@@ -481,45 +533,35 @@ const example4InnerOptions = {
   border-bottom: 5px solid var(--light-color);
 }
 
-.example-row-msdf,
-.example-row-gltf {
-  padding: 50px 15px 0;
-  @include respond-width($w-m-s) {
-    padding: 50px 5px 0;
-  }
-}
-
-.example-description {
-  max-width: 720px;
-}
-
-// example and its code snippet side by side, stacked on mobile
+// example | code snippet, stacked on mobile
 .example-side-row {
+  @include line-top;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 20px 0 40px;
   @include respond-width($w-s) {
     flex-direction: column;
-    gap: 10px;
   }
 }
 
 .msdf-example {
   flex: 1 1 auto;
   min-width: 0;
+  padding: var(--cell-padding);
   overflow: hidden;
   @include respond-width($w-s) {
-    width: 100%;
     text-align: center;
   }
 }
 
 .example-side-code {
-  flex: 0 0 375px;
+  @include line-left;
+  box-sizing: border-box;
+  flex: 0 0 calc(100% / 3);
+  min-width: 0;
+  padding: var(--cell-padding);
   @include respond-width($w-s) {
+    @include line-top;
     flex: 0 0 auto;
+    border-left: none;
   }
 }
 
@@ -527,12 +569,10 @@ const example4InnerOptions = {
   flex: 1 1 auto;
   display: flex;
   justify-content: center;
-  @include respond-width($w-s) {
-    width: 100%;
-  }
+  align-items: center;
+  padding: var(--cell-padding);
 }
 
-// the model is scaled to fit this box's width
 .model-box {
   width: 520px;
   height: 520px;
