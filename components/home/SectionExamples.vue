@@ -26,11 +26,12 @@
             <h3 class="body-l heading-example">
               Add shader uniforms
               <span class="hover-state">
+                (hover:
                 <span
                   class="hover-dot"
                   :class="{ active: example1Hover }"
                   :aria-label="example1Hover ? 'on' : 'off'"
-                />
+                />)
               </span>
             </h3>
             <img
@@ -615,11 +616,11 @@ const example4InnerOptions = {
 // hover state: outlined dot, filled while hovered
 .hover-dot {
   position: relative;
-  top: 5px;
+  top: 2px;
   display: inline-block;
   width: 0.45em;
   height: 0.45em;
-  margin: 0 0.1em;
+  margin: 0 0.05em;
   border: 1px solid currentColor;
   border-radius: 50%;
   vertical-align: 0.1em;

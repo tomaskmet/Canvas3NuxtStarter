@@ -162,6 +162,13 @@ onBeforeUnmount(() => {
 });
 </script>
 <style lang="scss" scoped>
+// new block formatting context: keeps .play-container's margins inside the page,
+// otherwise they collapse out of #scrollableContent and Canvas3 measures the page
+// too short to scroll to the bottom
+.playground-page {
+  display: flow-root;
+}
+
 .play-back {
   position: fixed;
   top: 20px;

@@ -28,7 +28,17 @@
 
         <div class="ai-card ai-card-result">
           <p class="ai-card-label body-s">LIVE RESULT</p>
-          <div class="ai-card-result-placeholder body-s">Rendered mesh</div>
+          <div class="ai-card-result-media">
+            <!-- same mesh as the first home example (example1 shader) -->
+            <img
+              v-canvas3-image="{
+                shaderName: 'example1',
+              }"
+              :src="'/images/new/02.webp'"
+              alt="building"
+              class="ai-card-result-image"
+            />
+          </div>
         </div>
       </div>
 
@@ -145,13 +155,22 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
   }
 }
 
-.ai-card-result-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// the box the placeholder had; the image sits inset so the square mesh stays
+// inside the rounded border
+.ai-card-result-media {
+  box-sizing: border-box;
   height: 160px;
+  padding: 8px;
   border: 1px solid var(--line-color);
   border-radius: 10px;
+}
+
+// the WebGL mesh takes this element's size; example1 covers the texture into it
+.ai-card-result-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 // install command | copy
