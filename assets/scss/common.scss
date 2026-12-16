@@ -113,15 +113,20 @@ $w-xxs: 450px; // mobile resolution
 // MSDF / header font - keep in sync with `fonts.default` in constants/canvas3-options.ts
 // (weight matches the single weight each font ships with, so the browser never fakes bold)
 // Pages rendering a named font (`fontName`) set its family themselves, e.g. playground/msdf-font.
+// $msdf-display-size: hero title (CANVAS3) size that fills ~98% of its box width - depends on
+// how wide the font is, in cqw of the hero box (container-type: inline-size)
 
 // $msdf-font-family: "PP Formula Black";
 // $msdf-font-weight: 900;
+// $msdf-display-size: 32.3cqw;
 
 // $msdf-font-family: "SIGNA Bold";
 // $msdf-font-weight: 700;
+// $msdf-display-size: 33.7cqw;
 
 $msdf-font-family: "Squada One";
 $msdf-font-weight: 400;
+$msdf-display-size: 30cqw;
 
 // ================================
 
@@ -186,10 +191,10 @@ $msdf-font-weight: 400;
 // Headlines are sized to the boxed layout: they scale with the viewport so
 // the longest one fits the box width, and stop growing at the container width.
 
-// Hero title (CANVAS3), fills the container width
+// Hero title (CANVAS3), fills the container width - its box needs container-type: inline-size
 .heading-display {
   @include header-font;
-  font-size: min(405px, 29vw);
+  font-size: $msdf-display-size;
   line-height: 90%;
 }
 

@@ -124,6 +124,8 @@ onBeforeUnmount(() => {
 }
 
 .hero-section {
+  // the hero title (.heading-display) is sized in cqw of this box, so it always fits it
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   // clear the fixed navigation, until the side gutter is wider than it
@@ -135,14 +137,20 @@ onBeforeUnmount(() => {
 }
 
 .hero-title {
-  opacity: 0;
   color: var(--light-color);
+  text-align: center;
   white-space: nowrap;
 }
 
-// the MSDF mesh draws the glyphs; Canvas3 makes this HTML text transparent once the mesh is added
+// the MSDF mesh draws the glyphs; the HTML text stays transparent but selectable
+// (transparent from the start, so it never flashes before the mesh is added)
 .hero-title-text {
   display: inline-block;
+  color: transparent;
+  // no mesh (Canvas3 disabled / reduced motion): show the HTML text
+  &.reduced-motion {
+    color: inherit;
+  }
 }
 
 // summary | install command | copy, one bordered row
