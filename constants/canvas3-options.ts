@@ -30,28 +30,21 @@ import rippleSimulation from "~/assets/shaders//rippleSimulation.glsl";
 import trailSimulation from "~/assets/shaders//trailSimulation.glsl";
 
 export const Canvas3Options = {
-  // MSDF font - Canvas3 supports one font at a time: keep exactly one block active.
-  // When switching, switch $msdf-font-family / $msdf-font-weight in assets/scss/common.scss too,
-  // so the DOM text (layout + fallback) uses the same font as the MSDF render.
-
-  // font: {
-  //   fnt: "/fonts/PPFormula-CondensedBlack.fnt",
-  //   atlas: "/fonts/PPFormula-CondensedBlack.png",
-  //   color: "#f5f5f5",
-  // },
-
-  // SIGNA Bold
-  // font: {
-  //   fnt: "/fonts/SIGNA-Bold.fnt",
-  //   atlas: "/fonts/SIGNA-Bold.png",
-  //   color: "#f5f5f5",
-  // },
-
-  // Squada One Regular
-  font: {
-    fnt: "/fonts/SquadaOne-Regular.fnt",
-    atlas: "/fonts/SquadaOne-Regular.png",
-    color: "#f5f5f5",
+  fonts: {
+    default: {
+      fnt: "/fonts/SquadaOne-Regular.fnt",
+      atlas: "/fonts/SquadaOne-Regular.png",
+      color: "#f5f5f5",
+    },
+    formula: {
+      fnt: "/fonts/PPFormula-CondensedBlack.fnt",
+      atlas: "/fonts/PPFormula-CondensedBlack.png",
+    },
+    // signa: {
+    //   fnt: "/fonts/SIGNA-Bold.fnt",
+    //   atlas: "/fonts/SIGNA-Bold.png",
+    //   loading: "lazy",
+    // },
   },
 
   canvasElement: {

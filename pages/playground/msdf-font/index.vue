@@ -31,6 +31,7 @@
             <div v-if="frame.content" class="">
               <div
                 v-canvas3-text="{
+                  fontName: 'formula',
                   shaderName: 'textCRTG',
                   theme: 'dark',
                   uniforms: {
@@ -87,6 +88,7 @@
             >
               <div
                 v-canvas3-text="{
+                  fontName: 'formula',
                   shaderName: 'textCRTG',
                   theme: 'dark',
                   uniforms: {
@@ -105,6 +107,7 @@
               </div>
               <div
                 v-canvas3-text="{
+                  fontName: 'formula',
                   shaderName: 'textCRTG',
                   theme: 'dark',
                   uniforms: {
@@ -447,8 +450,9 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
+// this page renders its MSDF text with the `formula` font (fontName: 'formula'), not fonts.default
 .page-container {
-  font-family: $msdf-font-family, serif;
+  font-family: "PP Formula Black", serif;
   padding-top: 100px;
 }
 .frame-section {

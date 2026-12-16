@@ -216,8 +216,9 @@ const gltfBindingGeo = ref({
 </script>
 
 <style lang="scss" scoped>
+// titles stay in PP Formula, independent of the site's default MSDF font ($msdf-font-family)
 .page-container {
-  font-family: $msdf-font-family, serif;
+  font-family: "PP Formula Black", serif;
 }
 .gltf-david-el {
   height: 750px;

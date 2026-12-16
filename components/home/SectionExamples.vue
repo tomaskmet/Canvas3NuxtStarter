@@ -176,6 +176,7 @@
             >
               <div
                 v-canvas3-text="{
+                  fontName: 'formula',
                   shaderName: 'textCRTG',
                   uniforms: {
                     uTextAniIn: {

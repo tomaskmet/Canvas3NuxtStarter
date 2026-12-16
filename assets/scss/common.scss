@@ -110,17 +110,18 @@ $w-xxs: 450px; // mobile resolution
 }
 
 // ================================
-// MSDF / header font switch - keep in sync with `font` in constants/canvas3-options.ts
+// MSDF / header font - keep in sync with `fonts.default` in constants/canvas3-options.ts
 // (weight matches the single weight each font ships with, so the browser never fakes bold)
+// Pages rendering a named font (`fontName`) set its family themselves, e.g. playground/msdf-font.
 
-$msdf-font-family: "PP Formula Black";
-$msdf-font-weight: 900;
+// $msdf-font-family: "PP Formula Black";
+// $msdf-font-weight: 900;
 
 // $msdf-font-family: "SIGNA Bold";
 // $msdf-font-weight: 700;
 
-// $msdf-font-family: "Squada One";
-// $msdf-font-weight: 400;
+$msdf-font-family: "Squada One";
+$msdf-font-weight: 400;
 
 // ================================
 
