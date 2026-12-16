@@ -452,6 +452,9 @@ const example4InnerOptions = {
 <style lang="scss" scoped>
 .examples-box {
   @include box;
+  .box-heading {
+    color: transparent;
+  }
 }
 
 .box-heading {
