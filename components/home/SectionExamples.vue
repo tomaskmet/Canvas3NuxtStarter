@@ -30,6 +30,7 @@
                 <span
                   class="hover-dot"
                   :class="{ active: example1Hover }"
+                  role="img"
                   :aria-label="example1Hover ? 'on' : 'off'"
                 />)
               </span>
