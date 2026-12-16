@@ -9,7 +9,7 @@
     />
 
     <div class="support-paywall">
-      <p>🔒 The support page is behind an x402 payment wall.</p>
+      <p>The support page is behind an x402 payment wall.</p>
       <p v-if="price" class="body-s">
         Price: {{ price.amountFormatted }} on {{ price.networkName }}
       </p>

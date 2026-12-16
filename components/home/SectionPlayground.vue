@@ -1,17 +1,19 @@
 <template>
   <div class="playground-section">
-    <Container additional-class="playground-container">
-      <h2 class="heading-2 playground-title">
+    <Container additional-class="playground-box">
+      <h2 class="heading-2 box-heading playground-title">
         <CanvasHeadline text="PLAYGROUND" />
       </h2>
 
-      <p class="playground-summary">
-        More examples and experiments, each on its own page.
-      </p>
+      <div class="playground-row">
+        <p class="playground-summary body-m">
+          More examples and experiments, each on its own page.
+        </p>
 
-      <NuxtLink class="playground-btn" to="/playground">
-        Enter playground
-      </NuxtLink>
+        <NuxtLink class="playground-btn body-m" to="/playground">
+          Enter playground
+        </NuxtLink>
+      </div>
     </Container>
   </div>
 </template>
@@ -24,59 +26,62 @@ import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
 <style lang="scss" scoped>
 .playground-section {
   position: relative;
-  padding: 120px 0 140px;
-  @include respond-width($w-s) {
-    padding: 80px 0 100px;
-  }
 }
 
-.playground-container {
-  padding: 0 20px;
-  box-sizing: border-box;
+.playground-box {
+  @include box;
+  overflow: hidden;
   color: var(--light-color);
+}
+
+.box-heading {
+  padding: 8px var(--cell-padding) 0;
 }
 
 .playground-title {
   color: var(--light-color);
 }
 
-.playground-summary {
-  @include body-font;
-  max-width: 540px;
-  margin-top: 36px;
-  font-size: 18px;
-  line-height: 150%;
-  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
-  @include respond-width($w-s) {
-    margin-top: 28px;
-    font-size: 16px;
+// summary | button
+.playground-row {
+  @include line-top;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  @include respond-width($w-xs) {
+    grid-template-columns: 1fr;
   }
 }
 
+.playground-summary {
+  padding: var(--cell-padding);
+  color: var(--light-color);
+}
+
 .playground-btn {
-  @include body-font-bold;
-  display: inline-block;
-  margin-top: 36px;
-  padding: 13px 26px;
-  font-size: 15px;
-  line-height: 1;
+  @include line-left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cell-padding);
   text-decoration: none;
-  color: var(--dark-color);
-  background-color: var(--light-color);
-  border: 1.5px solid var(--light-color);
-  border-radius: 999px;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  color: var(--light-color);
+  transition: background-color 0.25s ease;
+  @include respond-width($w-xs) {
+    @include line-top;
+    border-left: none;
+  }
 
   &:hover {
-    background-color: transparent;
-    color: var(--light-color);
+    background-color: color-mix(
+      in srgb,
+      var(--light-color) 8%,
+      var(--dark-color)
+    );
   }
 
   &:focus-visible {
     outline: 2px solid var(--light-color);
-    outline-offset: 3px;
+    outline-offset: -4px;
   }
 }
 </style>

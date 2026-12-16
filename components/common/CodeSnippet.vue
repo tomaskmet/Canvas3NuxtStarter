@@ -19,7 +19,7 @@ const props = withDefaults(
     tabSize?: number;
     theme?: "light" | "dark";
   }>(),
-  { tabSize: 2, theme: "light" },
+  { tabSize: 2, theme: "dark" },
 );
 
 const formatted = computed(() => {
@@ -59,52 +59,25 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
 </script>
 
 <style lang="scss" scoped>
+// sits inside a bordered cell: no box of its own, light text
 .code-container {
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 375px;
-  margin: 10px 0;
-  border-radius: 8px;
-  overflow: hidden;
-  color: var(--code-fg);
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-
-  // Light theme: soft off-white surface, dark text
-  &.theme-light {
-    --code-fg: var(--dark-color);
-    --code-bg: color-mix(in srgb, var(--light-color) 92%, var(--dark-color));
-    --code-border: color-mix(
-      in srgb,
-      var(--light-color) 80%,
-      var(--dark-color)
-    );
-  }
-
-  // Dark theme: slightly lifted dark surface, light text
-  &.theme-dark {
-    --code-fg: var(--light-color);
-    --code-bg: color-mix(in srgb, var(--dark-color) 90%, var(--light-color));
-    --code-border: color-mix(
-      in srgb,
-      var(--dark-color) 78%,
-      var(--light-color)
-    );
-  }
+  margin: 8px 0 0;
+  color: var(--light-color);
+  --code-bg: var(--dark-color);
+  --code-border: var(--line-color);
 }
 
 .code-pre {
+  @include mono-font;
   margin: 0;
-  padding: 12px 14px;
   overflow-x: auto;
   white-space: pre;
   tab-size: 2;
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    monospace;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.6;
   user-select: text;
   @include respond-width($w-m-s) {
     font-size: 11px;
@@ -117,12 +90,12 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
 
 .code-copy {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  padding: 2px 6px;
+  top: 0;
+  right: 0;
+  padding: 2px 8px;
   font: inherit;
   font-size: 11px;
-  color: var(--code-fg);
+  color: var(--light-color);
   background: var(--code-bg);
   border: 1px solid var(--code-border);
   border-radius: 4px;

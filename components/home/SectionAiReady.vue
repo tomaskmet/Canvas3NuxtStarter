@@ -1,13 +1,13 @@
 <template>
   <div class="ai-ready-section">
-    <Container>
+    <Container additional-class="ai-ready-box">
       <div class="ai-ready-head">
-        <h2 class="heading-2 ai-ready-headline">
+        <h2 class="heading-2 box-heading">
           <!-- one headline per word: the MSDF font has no space glyph -->
           <CanvasHeadline text="AI" />
           <CanvasHeadline text="READY" :delay="0.15" class="headline-word" />
         </h2>
-        <p class="ai-ready-intro body-m">
+        <p class="ai-ready-intro body-s">
           Canvas3 ships a Claude Code plugin with a skill that teaches coding
           agents the setup, directives, shader uniforms and API.
         </p>
@@ -15,20 +15,30 @@
 
       <div class="ai-ready-cards">
         <div class="ai-card ai-card-prompt">
-          <p class="ai-card-label">PROMPT</p>
-          <p class="ai-card-prompt-text">
+          <p class="ai-card-label body-s">PROMPT</p>
+          <p class="ai-card-prompt-text body-l">
             “Add a wave shader to the hero image that reveals it on scroll.”
           </p>
         </div>
 
         <div class="ai-card ai-card-code">
-          <p class="ai-card-label">CODE</p>
+          <p class="ai-card-label body-s">CODE</p>
           <pre class="ai-card-code-text"><code>{{ codeExample }}</code></pre>
         </div>
 
         <div class="ai-card ai-card-result">
-          <p class="ai-card-label">LIVE RESULT</p>
-          <div class="ai-card-result-placeholder">Rendered mesh</div>
+          <p class="ai-card-label body-s">LIVE RESULT</p>
+          <div class="ai-card-result-media">
+            <!-- same mesh as the first home example (example1 shader) -->
+            <img
+              v-canvas3-image="{
+                shaderName: 'example1',
+              }"
+              :src="'/images/new/02.webp'"
+              alt="building"
+              class="ai-card-result-image"
+            />
+          </div>
         </div>
       </div>
 
@@ -36,7 +46,7 @@
         <code class="ai-install-command">{{ installCommand }}</code>
         <button
           type="button"
-          class="ai-install-copy"
+          class="ai-install-copy body-m"
           :aria-label="copied ? 'Copied' : 'Copy install command'"
           @click="copyInstallCommand"
         >
@@ -80,40 +90,16 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
 
 <style lang="scss" scoped>
 .ai-ready-section {
-  // surfaces from the design, derived from the site palette
-  --ai-surface: color-mix(in srgb, var(--dark-color) 93%, var(--light-color));
-  --ai-surface-raised: color-mix(
-    in srgb,
-    var(--dark-color) 90%,
-    var(--light-color)
-  );
-  --ai-surface-code: color-mix(in srgb, var(--dark-color) 70%, black);
-  --ai-border: color-mix(in srgb, var(--dark-color) 84%, var(--light-color));
-  --ai-muted: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
-  --ai-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    monospace;
-
   position: relative;
-  padding-bottom: 100px;
 }
 
-.heading-2 {
-  padding-top: 50px;
-  padding-bottom: 20px;
+.ai-ready-box {
+  @include box;
+  overflow: hidden;
 }
 
-.ai-ready-headline {
-  font-size: 140px;
-  @include respond-width($w-m-s) {
-    font-size: 110px;
-  }
-  @include respond-width($w-s) {
-    font-size: 90px;
-  }
-  @include respond-width($w-xs) {
-    font-size: 64px;
-  }
+.box-heading {
+  padding: 8px var(--cell-padding) 0;
 }
 
 .headline-word {
@@ -121,19 +107,19 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
 }
 
 .ai-ready-intro {
-  max-width: 640px;
-  color: var(--ai-muted);
-  padding-bottom: 48px;
+  @include line-top;
+  padding: var(--cell-padding);
+  // keep the text narrow while the line spans the box
+  padding-right: max(var(--cell-padding), calc(100% - 680px));
 }
 
+// prompt | code | live result, split by lines
 .ai-ready-cards {
+  @include line-top;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  align-items: stretch;
   @include respond-width($w-s) {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 }
 
@@ -142,32 +128,24 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-  padding: 24px;
-  border-radius: 16px;
-  background: var(--ai-surface);
-  overflow: hidden;
-}
-
-.ai-card-code {
-  background: var(--ai-surface-code);
-}
-
-.ai-card-label {
-  font-family: var(--ai-mono);
-  font-size: 13px;
-  color: var(--ai-muted);
+  padding: var(--cell-padding);
+  & + & {
+    @include line-left;
+    @include respond-width($w-s) {
+      @include line-top;
+      border-left: none;
+    }
+  }
 }
 
 .ai-card-prompt-text {
-  @include body-font;
-  font-size: 18px;
-  line-height: 1.55;
+  max-width: 340px;
 }
 
 .ai-card-code-text {
+  @include mono-font;
   margin: 0;
-  font-family: var(--ai-mono);
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.6;
   white-space: pre;
   overflow-x: auto;
@@ -177,33 +155,38 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
   }
 }
 
-.ai-card-result-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// the box the placeholder had; the image sits inset so the square mesh stays
+// inside the rounded border
+.ai-card-result-media {
+  box-sizing: border-box;
   height: 160px;
-  border-radius: 12px;
-  background: var(--ai-surface-raised);
-  @include body-font;
-  font-size: 14px;
-  color: var(--ai-muted);
+  padding: 8px;
+  border: 1px solid var(--line-color);
+  border-radius: 10px;
 }
 
+// the WebGL mesh takes this element's size; example1 covers the texture into it
+.ai-card-result-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// install command | copy
 .ai-install {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  max-width: 100%;
-  margin-top: 48px;
-  padding: 8px 8px 8px 20px;
-  border: 1px solid var(--ai-border);
-  border-radius: 999px;
+  @include line-top;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
 }
 
 .ai-install-command {
+  @include mono-font;
+  display: flex;
+  align-items: center;
   min-width: 0;
-  font-family: var(--ai-mono);
-  font-size: 14px;
+  padding: var(--cell-padding);
+  font-size: 13px;
   white-space: nowrap;
   overflow-x: auto;
   @include respond-width($w-xs) {
@@ -212,20 +195,27 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
 }
 
 .ai-install-copy {
-  flex-shrink: 0;
-  padding: 6px 12px;
-  border: none;
-  border-radius: 999px;
-  background: var(--ai-surface);
-  color: inherit;
-  @include body-font-bold;
-  font-size: 13px;
+  @include line-left;
+  padding: var(--cell-padding);
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  background: transparent;
+  color: var(--light-color);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.2s ease;
 
-  &:hover,
+  &:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--light-color) 8%,
+      var(--dark-color)
+    );
+  }
+
   &:focus-visible {
-    background: var(--ai-border);
+    outline: 2px solid var(--light-color);
+    outline-offset: -4px;
   }
 }
 </style>

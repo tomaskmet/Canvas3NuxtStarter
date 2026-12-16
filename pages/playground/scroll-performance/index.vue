@@ -530,6 +530,7 @@ const slides = ref<
   .slide-text {
     text-align: center;
     text-transform: uppercase;
+    // titles stay in PP Formula, independent of the site default font ($msdf-font-family)
     font-family: "PP Formula Black", serif;
     font-size: 85px;
     font-weight: 400;

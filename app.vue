@@ -17,7 +17,7 @@
         mode: 'out-in',
         async onLeave(_el, done) {
           try {
-            await waitOutDone(); // ⬅️ blocks until OUT finishes
+            await waitOutDone(); // blocks until OUT finishes
           } finally {
             done();
           }
@@ -36,6 +36,18 @@
   <!--    alt="hidden image for font"-->
   <!--    loading="eager"-->
   <!--    src="/fonts/PPFormula-CondensedBlack.png"-->
+  <!--    style="display: none"-->
+  <!--  />-->
+  <!--  <img-->
+  <!--    alt="hidden image for font"-->
+  <!--    loading="eager"-->
+  <!--    src="/fonts/SIGNA-Bold.png"-->
+  <!--    style="display: none"-->
+  <!--  />-->
+  <!--  <img-->
+  <!--    alt="hidden image for font"-->
+  <!--    loading="eager"-->
+  <!--    src="/fonts/SquadaOne-Regular.png"-->
   <!--    style="display: none"-->
   <!--  />-->
 </template>

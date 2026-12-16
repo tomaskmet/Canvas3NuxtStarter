@@ -30,11 +30,23 @@ import rippleSimulation from "~/assets/shaders//rippleSimulation.glsl";
 import trailSimulation from "~/assets/shaders//trailSimulation.glsl";
 
 export const Canvas3Options = {
-  font: {
-    fnt: "/fonts/PPFormula-CondensedBlack.fnt",
-    atlas: "/fonts/PPFormula-CondensedBlack.png",
-    color: "#f5f5f5",
+  fonts: {
+    default: {
+      fnt: "/fonts/SquadaOne-Regular.fnt",
+      atlas: "/fonts/SquadaOne-Regular.png",
+      color: "#f5f5f5",
+    },
+    formula: {
+      fnt: "/fonts/PPFormula-CondensedBlack.fnt",
+      atlas: "/fonts/PPFormula-CondensedBlack.png",
+    },
+    // signa: {
+    //   fnt: "/fonts/SIGNA-Bold.fnt",
+    //   atlas: "/fonts/SIGNA-Bold.png",
+    //   loading: "lazy",
+    // },
   },
+
   canvasElement: {
     zIndex: -1,
   },

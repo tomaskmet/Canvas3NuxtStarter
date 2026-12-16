@@ -141,11 +141,17 @@ watch(
     font-weight: bold;
   }
 
+  // active marker: a small dot
   &:before {
     opacity: 0;
-    content: "👉";
+    content: "";
     display: inline-block;
-    margin-right: 4px;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    vertical-align: middle;
     position: relative;
     transform: translateX(-10px);
     transition: ease all 0.3s;

@@ -1,77 +1,62 @@
 <template>
-  <div ref="gameContainer" class="contact-section">
-    <Container>
-      <div class="">
-        <div class="contact-line">
-          <div class="heading-1">
-            <CanvasHeadline text="GET" :active-range="0.99" />
-            <CanvasHeadline
-              text="IN"
-              :active-range="0.99"
-              :delay="0.15"
-              class="canvas-text-spacing"
-            />
-          </div>
-          <div
-            v-canvas3-scroll-action="{
-              activeRange: 0.85,
-              activateOnce: true,
-              activateCallback: (item: ScrollActionBinding) => {
-                splitLineAnimation(item.elNode);
-              },
-            }"
-            class="side-list action-list body-m"
+  <div ref="contactRef" class="contact-section">
+    <Container additional-class="contact-box">
+      <h2 class="heading-1 box-heading contact-title" aria-label="Get in touch">
+        <CanvasHeadline text="GET" :active-range="0.99" />
+        <CanvasHeadline
+          text="IN"
+          :active-range="0.99"
+          :delay="0.15"
+          class="contact-title-word"
+        />
+        <CanvasHeadline
+          text="TOUCH"
+          :active-range="0.99"
+          :delay="0.3"
+          class="contact-title-word"
+        />
+      </h2>
+
+      <div
+        v-canvas3-scroll-action="{
+          activeRange: 0.85,
+          activateOnce: true,
+          activateCallback: contentAnimation,
+        }"
+        class="contact-content"
+      >
+        <p class="contact-summary body-m contact-animate">
+          Need a website that moves? Book a call or send a request.
+        </p>
+
+        <div class="contact-links contact-animate">
+          <a
+            href="https://calendly.com/tomaskmet/meeting"
+            target="_blank"
+            rel="noopener"
+            class="contact-link body-m"
           >
-            <div>
-              <a href="https://calendly.com/tomaskmet/meeting" target="_blank">
-                <span>📞 Book a call</span>
-              </a>
-            </div>
-            <div>
-              <a
-                href="mailto:hello@tomaskmet.com"
-                data-email="hello@tomaskmet.com"
-              >
-                <span>✉️ Send a request</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="contact-line align-right">
-          <div
-            v-canvas3-scroll-action="{
-              activeRange: 0.85,
-              activateOnce: true,
-              activateCallback: (item: ScrollActionBinding) => {
-                splitLineAnimation(item.elNode);
-              },
-            }"
-            class="side-list social-media-list body-m"
+            Book a call
+          </a>
+          <a href="mailto:hello@tomaskmet.com" class="contact-link body-m">
+            Send a request
+          </a>
+          <a
+            href="https://www.instagram.com/kmettom"
+            target="_blank"
+            rel="noopener"
+            class="contact-link contact-link-social body-s"
           >
-            <div>
-              <a href="https://www.instagram.com/kmettom" target="_blank"
-                >Instagram</a
-              >
-            </div>
-            <!--            <div>-->
-            <!--              <a href="https://x.com/KmetTom" target="_blank">X (Twitter)</a>-->
-            <!--            </div>-->
-            <div>
-              <a href="https://www.linkedin.com/in/tomas-kmet/" target="_blank"
-                >LinkedIn</a
-              >
-            </div>
-            <div>
-              <a
-                href="mailto:hello@tomaskmet.com"
-                data-email="hello@tomaskmet.com"
-                >Email</a
-              >
-            </div>
-          </div>
-          <div class="heading-1">
-            <CanvasHeadline text="TOUCH" :active-range="0.99" :delay="0.3" />
-          </div>
+            Instagram
+          </a>
+          <a
+            href="https://www.linkedin.com/in/tomas-kmet/"
+            target="_blank"
+            rel="noopener"
+            class="contact-link contact-link-social body-s"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
     </Container>
@@ -81,27 +66,24 @@
 <script setup lang="ts">
 import Container from "~/components/common/Container.vue";
 import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
 import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
 
-import type { ScrollActionBinding } from "@canvas3/nuxt";
+const contactRef = ref<HTMLElement | null>(null);
 
-gsap.registerPlugin(SplitText);
+const contentAnimation = () => {
+  const els = contactRef.value?.querySelectorAll(".contact-animate");
+  if (!els?.length) return;
 
-const splitLineAnimation = (item: HTMLElement) => {
-  const tl = gsap.timeline({ delay: 0.5 });
-  const lines = new SplitText(item, {
-    type: "lines",
-  }).lines;
-  tl.set(item, { opacity: 1 });
-  tl.fromTo(
-    lines,
-    { y: "10px", opacity: 0 },
+  gsap.fromTo(
+    els,
+    { opacity: 0, y: 24 },
     {
-      duration: 0.3,
       opacity: 1,
-      y: "0px",
-      stagger: 0.1,
+      y: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      stagger: 0.08,
+      delay: 0.5,
     },
   );
 };
@@ -111,50 +93,80 @@ const splitLineAnimation = (item: HTMLElement) => {
 .contact-section {
   position: relative;
   color: var(--light-color);
-  //background-color: var(--light-color);
-}
-.canvas-text-spacing {
-  padding-left: 20px;
-  position: relative;
-  display: inline-block;
 }
 
-.heading-1 {
-  @include respond-width($w-xs) {
-    font-size: 100px;
+.contact-box {
+  @include box;
+  overflow: hidden;
+}
+
+.box-heading {
+  padding: 8px var(--cell-padding) 0;
+}
+
+.contact-title {
+  margin: 0;
+  color: var(--light-color);
+  white-space: nowrap;
+}
+
+.contact-title-word {
+  padding-left: 0.1em;
+}
+
+.contact-animate {
+  opacity: 0;
+}
+
+.contact-summary {
+  @include line-top;
+  padding: var(--cell-padding);
+}
+
+// book | request | socials, split by lines
+.contact-links {
+  @include line-top;
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr;
+  @include respond-width($w-s) {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.contact-line {
+.contact-link {
+  padding: var(--cell-padding);
+  color: var(--light-color);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  & + & {
+    @include line-left;
+  }
+  @include respond-width($w-s) {
+    &:nth-child(3) {
+      border-left: none;
+    }
+    &:nth-child(n + 3) {
+      @include line-top;
+    }
+  }
+
+  &:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--light-color) 8%,
+      var(--dark-color)
+    );
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--light-color);
+    outline-offset: -4px;
+  }
+}
+
+.contact-link-social {
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding-left: 20px;
-  @include respond-width($w-xs) {
-    padding-left: 0;
-  }
-}
-
-.side-list {
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  position: relative;
-  bottom: 45px;
-  gap: 5px;
-  @include respond-width($w-m-s) {
-    bottom: 40px;
-  }
-  @include respond-width($w-xs) {
-    bottom: 0;
-    display: block;
-    padding: 0;
-  }
-  &.social-media-list div {
-    text-align: right;
-  }
-  a {
-    color: var(--light-color);
-    text-decoration: none;
-  }
 }
 </style>

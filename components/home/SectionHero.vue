@@ -1,7 +1,7 @@
 <template>
   <div ref="heroRef" class="hero-section-wrapper">
     <Container additional-class="hero-section">
-      <h1 class="heading-1 hero-title" aria-label="Canvas3">
+      <h1 class="heading-display hero-title" aria-label="Canvas3">
         <span
           v-canvas3-text="{ shaderName: 'textBlur', uniforms: titleUniforms }"
           class="hero-title-text"
@@ -9,12 +9,23 @@
         >
       </h1>
 
-      <p class="hero-summary hero-animate">
-        Canvas3 is a Nuxt module for WebGL animation. Add scroll, hover and
-        image effects to any page — and keep your content in Sanity.
-      </p>
+      <div class="hero-bar hero-animate">
+        <p class="hero-summary body-m">
+          Canvas3 is a Nuxt module for WebGL animation. Add scroll, hover and
+          image effects to any page — and keep your content in Sanity.
+        </p>
+        <code class="hero-install-cmd">{{ installCommand }}</code>
+        <button
+          type="button"
+          class="hero-install-copy body-m"
+          :aria-label="copied ? 'Copied' : 'Copy install command'"
+          @click="copyInstall"
+        >
+          {{ copied ? "Copied" : "Copy" }}
+        </button>
+      </div>
 
-      <div class="hero-actions hero-animate">
+      <div class="hero-actions">
         <!--        <button-->
         <!--          type="button"-->
         <!--          class="hero-btn hero-btn-primary"-->
@@ -29,18 +40,6 @@
         <!--        >-->
         <!--          See examples-->
         <!--        </button>-->
-      </div>
-
-      <div class="hero-install hero-animate">
-        <code class="hero-install-cmd">{{ installCommand }}</code>
-        <button
-          type="button"
-          class="hero-install-copy"
-          :aria-label="copied ? 'Copied' : 'Copy install command'"
-          @click="copyInstall"
-        >
-          {{ copied ? "Copied" : "Copy" }}
-        </button>
       </div>
     </Container>
   </div>
@@ -122,150 +121,107 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .hero-section-wrapper {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
 }
 
 .hero-section {
+  // the hero title (.heading-display) is sized in cqw of this box, so it always fits it
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding: 150px 20px 125px;
-  text-align: center;
+  // clear the fixed navigation, until the side gutter is wider than it
+  margin-top: 170px;
   color: var(--light-color);
-  box-sizing: border-box;
+  @media (min-width: 1500px) {
+    margin-top: 24px;
+  }
 }
 
 .hero-title {
-  opacity: 0;
   color: var(--light-color);
-  font-size: 300px;
+  text-align: center;
+  white-space: nowrap;
 }
 
-// the MSDF mesh draws the glyphs; Canvas3 makes this HTML text transparent once the mesh is added
+// the MSDF mesh draws the glyphs; the HTML text stays transparent but selectable
+// (transparent from the start, so it never flashes before the mesh is added)
 .hero-title-text {
   display: inline-block;
+  color: transparent;
+  // no mesh (Canvas3 disabled / reduced motion): show the HTML text
+  &.reduced-motion {
+    color: inherit;
+  }
+}
+
+// summary | install command | copy, one bordered row
+.hero-bar {
+  @include box;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  margin-top: 24px;
+  @include respond-width($w-s) {
+    grid-template-columns: 1fr auto;
+  }
 }
 
 .hero-summary {
-  @include body-font;
-  max-width: 540px;
-  margin-top: 36px;
-  font-size: 18px;
-  line-height: 150%;
-  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
-  @include respond-width($w-s) {
-    margin-top: 28px;
-    font-size: 16px;
-  }
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 36px;
-}
-
-.hero-btn {
-  @include body-font-bold;
-  padding: 13px 26px;
-  font-size: 15px;
-  line-height: 1;
-  border-radius: 999px;
-  border: 1.5px solid var(--light-color);
-  cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
-
-  &:focus-visible {
-    outline: 2px solid var(--light-color);
-    outline-offset: 3px;
-  }
-}
-
-.hero-btn-primary {
-  color: var(--dark-color);
-  background-color: var(--light-color);
-
-  &:hover {
-    background-color: transparent;
-    color: var(--light-color);
-  }
-}
-
-.hero-btn-secondary {
+  max-width: 480px;
+  padding: var(--cell-padding);
   color: var(--light-color);
-  background-color: transparent;
-
-  &:hover {
-    background-color: var(--light-color);
-    color: var(--dark-color);
+  @include respond-width($w-s) {
+    grid-column: 1 / -1;
+    max-width: none;
   }
-}
-
-.hero-install {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  margin-top: 36px;
-  padding: 6px 6px 6px 18px;
-  box-sizing: border-box;
-  border-radius: 999px;
-  background-color: color-mix(
-    in srgb,
-    var(--dark-color) 92%,
-    var(--light-color)
-  );
-  border: 1px solid
-    color-mix(in srgb, var(--dark-color) 82%, var(--light-color));
 }
 
 .hero-install-cmd {
+  @include mono-font;
+  @include line-left;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: var(--cell-padding);
   overflow-x: auto;
   white-space: nowrap;
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    monospace;
   font-size: 13px;
   color: var(--light-color);
   user-select: all;
+  @include respond-width($w-s) {
+    @include line-top;
+    border-left: none;
+  }
 }
 
 .hero-install-copy {
-  @include body-font-bold;
-  flex-shrink: 0;
-  padding: 7px 12px;
-  font-size: 12px;
-  line-height: 1;
+  @include line-left;
+  padding: var(--cell-padding);
   color: var(--light-color);
-  background-color: color-mix(
-    in srgb,
-    var(--dark-color) 85%,
-    var(--light-color)
-  );
-  border: none;
-  border-radius: 999px;
+  background-color: transparent;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  @include respond-width($w-s) {
+    @include line-top;
+  }
 
   &:hover {
     background-color: color-mix(
       in srgb,
-      var(--dark-color) 75%,
-      var(--light-color)
+      var(--light-color) 8%,
+      var(--dark-color)
     );
   }
 
   &:focus-visible {
     outline: 2px solid var(--light-color);
-    outline-offset: 2px;
+    outline-offset: -4px;
   }
+}
+
+.hero-actions:empty {
+  display: none;
 }
 </style>

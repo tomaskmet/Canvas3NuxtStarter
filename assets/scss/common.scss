@@ -75,6 +75,24 @@ $w-xxs: 450px; // mobile resolution
   src: url("../../public/fonts/PPFormula-CondensedBlack.ttf") format("truetype");
 }
 
+// SIGNA - 1001Fonts Free For Personal Use license (public/fonts/1001fonts-signa-eula.txt)
+@font-face {
+  font-family: "SIGNA Bold";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../public/fonts/SIGNA-Bold.ttf") format("truetype");
+}
+
+// Squada One - SIL Open Font License (public/fonts/OFL.txt)
+@font-face {
+  font-family: "Squada One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/SquadaOne-Regular.ttf") format("truetype");
+}
+
 @font-face {
   font-family: "PP Neue Montreal Book";
   font-style: normal;
@@ -92,6 +110,25 @@ $w-xxs: 450px; // mobile resolution
 }
 
 // ================================
+// MSDF / header font - keep in sync with `fonts.default` in constants/canvas3-options.ts
+// (weight matches the single weight each font ships with, so the browser never fakes bold)
+// Pages rendering a named font (`fontName`) set its family themselves, e.g. playground/msdf-font.
+// $msdf-display-size: hero title (CANVAS3) size that fills ~98% of its box width - depends on
+// how wide the font is, in cqw of the hero box (container-type: inline-size)
+
+// $msdf-font-family: "PP Formula Black";
+// $msdf-font-weight: 900;
+// $msdf-display-size: 32.3cqw;
+
+// $msdf-font-family: "SIGNA Bold";
+// $msdf-font-weight: 700;
+// $msdf-display-size: 33.7cqw;
+
+$msdf-font-family: "Squada One";
+$msdf-font-weight: 400;
+$msdf-display-size: 30cqw;
+
+// ================================
 
 @mixin body-font {
   font-family: "PP Neue Montreal Book", serif;
@@ -104,34 +141,45 @@ $w-xxs: 450px; // mobile resolution
 }
 
 @mixin header-font {
-  font-family: "PP Formula Black", serif;
-  font-weight: 900;
+  font-family: $msdf-font-family, serif;
+  font-weight: $msdf-font-weight;
 }
 
+// Monospace, for install commands and code
+@mixin mono-font {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+}
+
+// Card titles, prompt text
 .body-l {
   @include body-font;
-  font-size: 30px;
-  line-height: 120%;
+  font-size: 22px;
+  line-height: 130%;
   @include respond-width($w-m-s) {
-    font-size: 22px;
+    font-size: 20px;
   }
   @include respond-width($w-s) {
     font-size: 18px;
   }
-  @include respond-width($w-xs) {
-    font-size: 16px;
+}
+
+// Intro text, summaries, buttons
+.body-m {
+  @include body-font;
+  font-size: 17px;
+  line-height: 145%;
+  @include respond-width($w-s) {
+    font-size: 15px;
   }
 }
 
-.body-m {
+// Descriptions, labels, small captions
+.body-s {
   @include body-font;
-  font-size: 16px;
-  line-height: 137.5%;
-
-  @include respond-width($w-s) {
-    font-size: 14px;
-    line-height: 17px;
-  }
+  font-size: 13px;
+  line-height: 150%;
 }
 
 .body-xs {
@@ -140,40 +188,72 @@ $w-xxs: 450px; // mobile resolution
   line-height: 20px;
 }
 
+// Headlines are sized to the boxed layout: they scale with the viewport so
+// the longest one fits the box width, and stop growing at the container width.
+
+// Hero title (CANVAS3), fills the container width - its box needs container-type: inline-size
+.heading-display {
+  @include header-font;
+  font-size: $msdf-display-size;
+  line-height: 90%;
+}
+
+// GET IN TOUCH, fills the box width
 .heading-1 {
   @include header-font;
-  font-size: 220px;
+  font-size: min(265px, 18.5vw);
+  line-height: 100%;
+}
+
+// Section headlines, PERFORMANCE fills the box width
+.heading-2 {
+  @include header-font;
+  font-size: min(240px, 17.5vw);
+  line-height: 100%;
+}
+
+// Stat numbers
+.heading-3 {
+  @include header-font;
+  font-size: 150px;
   line-height: 100%;
   @include respond-width($w-m-s) {
-    font-size: 175px;
-  }
-  @include respond-width($w-s) {
-    font-size: 140px;
-  }
-  @include respond-width($w-xs) {
     font-size: 110px;
   }
-  @include respond-width($w-xxs) {
-    font-size: 90px;
+  @include respond-width($w-s) {
+    font-size: 96px;
   }
 }
 
-.heading-2 {
-  @include header-font;
-  font-size: 175px;
-  line-height: 100%;
-  @include respond-width($w-m-s) {
-    font-size: 145px;
-  }
-  @include respond-width($w-s) {
-    font-size: 120px;
-  }
+//*************************
+// boxes & lines
+//*************************
+
+:root {
+  --line-color: color-mix(in srgb, var(--light-color) 30%, var(--dark-color));
+  --box-radius: 14px;
+  --cell-padding: 20px;
   @include respond-width($w-xs) {
-    font-size: 90px;
+    --cell-padding: 14px;
   }
-  @include respond-width($w-xxs) {
-    font-size: 70px;
-  }
+}
+
+// A section box: rounded outline, children are cells split by lines.
+// Add overflow: hidden where a cell has a background (hover) that would
+// otherwise cover the rounded corner.
+@mixin box {
+  border: 1px solid var(--line-color);
+  border-radius: var(--box-radius);
+}
+
+// Line between stacked cells
+@mixin line-top {
+  border-top: 1px solid var(--line-color);
+}
+
+// Line between cells in a row
+@mixin line-left {
+  border-left: 1px solid var(--line-color);
 }
 
 //*************************
