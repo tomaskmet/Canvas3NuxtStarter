@@ -15,7 +15,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       navigationStore.setCanvas3zIndex(10);
       Canvas3.setMeshPositionsUpdate(true);
       await pageTransition.start();
-      Canvas3.scrollToTop(0);
       navigationStore.setPageTransitionInProgress(false);
     })();
     setOutPromise(p);

@@ -26,6 +26,7 @@
     />
   </NuxtLayout>
   <!--  TODO: Cursor implement -->
+  <!--  TODO: MSDF font load needed? -->
   <!--  <Cursor />-->
 
   <!--  **********************************-->
@@ -111,7 +112,7 @@ const onCanvas3Ready = () => {
   setTimeout(() => {
     //TODO: temporary delay as there is no welcome animation
     navigationStore.setWebFirstLoadDone(true);
-  }, 1000);
+  }, 0);
 };
 
 onMounted(async () => {
